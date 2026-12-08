@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "隔空翻页"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "隔空翻页",
+    "navigationBarBackgroundColor": "#1f2937",
+    "backgroundColor": "#0f172a"
+  }
+}

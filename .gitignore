@@ -1,0 +1,49 @@
+# ===== 依赖 =====
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===== uni-app / HBuilderX 构建产物 =====
+unpackage/
+.hbuilderx/
+dist/
+uts-error/
+
+# ===== HBuilderX / 编辑器本地配置 =====
+.hbuilderx/
+.idea/
+.vscode/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# ===== 系统文件 =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===== 日志 / 临时文件 =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.swp
+*~
+
+# ===== 本地环境 / 密钥（切勿提交） =====
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+local.properties
+signing.properties

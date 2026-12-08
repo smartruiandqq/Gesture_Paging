@@ -1,0 +1,39 @@
+{
+  "id": "gesture-paging",
+  "displayName": "隔空翻页手势插件",
+  "version": "1.0.0",
+  "description": "前置摄像头挥手识别 + 无障碍注入翻页（UTS 混编 Kotlin）",
+  "keywords": ["gesture", "accessibility", "mediapipe", "camera"],
+  "author": "self",
+  "license": "MIT",
+  "engines": {
+    "HBuilderX": "^4.25"
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "n",
+        "aliyun": "n",
+        "alipay": "n"
+      },
+      "client": {
+        "Vue": {
+          "Vue2": "y",
+          "Vue3": "y"
+        },
+        "App": {
+          "app-android": "y",
+          "app-ios": "n",
+          "app-harmony": "n"
+        },
+        "H5-mobile": {
+          "Safari": "n",
+          "Android": "n",
+          "微信浏览器": "n"
+        }
+      }
+    }
+  }
+}

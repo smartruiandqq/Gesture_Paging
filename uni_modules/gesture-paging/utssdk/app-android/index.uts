@@ -1,0 +1,141 @@
+// 隔空翻页插件 - Android 平台桥接层
+// 前端(JS) -> UTS -> 混编 Kotlin
+
+import { UTSAndroid } from 'io.dcloud.uts'
+import {
+  GpConfig,
+  GpSetListeners,
+  GpStart,
+  GpStop,
+  GpIsRunning,
+  GpIsAccessibilityEnabled,
+  GpOpenAccessibilitySettings,
+  GpIsOverlayEnabled,
+  GpOpenOverlaySettings,
+  GpRequestCameraPermission,
+  GpGetConfig,
+  GpSetConfig
+} from '../interface.uts'
+
+const DEFAULT_CONFIG: GpConfig = {
+  targetPackage: 'com.tencent.weread',
+  onlyTarget: true,
+  actionMode: 'swipe',
+  mode: 'wave',
+  horizontalEnabled: true,
+  verticalEnabled: false,
+  invertHorizontal: false,
+  sensitivity: 0.12,
+  cooldownMs: 900,
+  detectFps: 12
+}
+
+/**
+ * 设置手势事件 / 错误回调（仅用于 UI 日志反馈，非核心链路）
+ */
+export const setListeners: GpSetListeners = function (
+  onEvent: (msg: string) => void,
+  onError: (msg: string) => void
+): void {
+  NativeGesture.setListeners(onEvent, onError)
+}
+
+/**
+ * 启动识别服务（必须在 App 前台调用）
+ */
+export const start: GpStart = function (): boolean {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity == null) {
+    console.log('[GesturePaging] start: activity is null')
+    return false
+  }
+  try {
+    NativeGesture.start(activity!)
+    return true
+  } catch (e: any) {
+    console.log('[GesturePaging] start error: ' + e)
+    return false
+  }
+}
+
+/**
+ * 停止识别服务
+ */
+export const stop: GpStop = function (): void {
+  try {
+    NativeGesture.stop()
+  } catch (e: any) {
+    console.log('[GesturePaging] stop error: ' + e)
+  }
+}
+
+export const isRunning: GpIsRunning = function (): boolean {
+  return NativeGesture.isRunning()
+}
+
+export const isAccessibilityEnabled: GpIsAccessibilityEnabled = function (): boolean {
+  const ctx = UTSAndroid.getAppContext()
+  if (ctx == null) return false
+  return NativeGesture.isAccessibilityEnabled(ctx!)
+}
+
+export const openAccessibilitySettings: GpOpenAccessibilitySettings = function (): void {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity != null) {
+    NativeGesture.openAccessibilitySettings(activity!)
+  }
+}
+
+export const isOverlayEnabled: GpIsOverlayEnabled = function (): boolean {
+  const ctx = UTSAndroid.getAppContext()
+  if (ctx == null) return false
+  return NativeGesture.isOverlayEnabled(ctx!)
+}
+
+export const openOverlaySettings: GpOpenOverlaySettings = function (): void {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity != null) {
+    NativeGesture.openOverlaySettings(activity!)
+  }
+}
+
+/**
+ * 申请相机 + 通知权限
+ */
+export const requestCameraPermission: GpRequestCameraPermission = function (
+  cb: (granted: boolean) => void
+): void {
+  const activity = UTSAndroid.getUniActivity()
+  if (activity == null) {
+    cb(false)
+    return
+  }
+  const perms: string[] = [
+    'android.permission.CAMERA',
+    'android.permission.POST_NOTIFICATIONS'
+  ]
+  UTSAndroid.requestSystemPermission(
+    activity!,
+    perms,
+    function (allRight: boolean, grantedList: string[]): void {
+      cb(allRight)
+    },
+    function (doNotAskAgain: boolean, grantedList: string[]): void {
+      cb(false)
+    }
+  )
+}
+
+export const getConfig: GpGetConfig = function (): GpConfig {
+  const ctx = UTSAndroid.getAppContext()
+  if (ctx == null) return DEFAULT_CONFIG
+  const cfg = JSON.parse<GpConfig>(NativeGesture.getConfigJson(ctx!))
+  if (cfg == null) return DEFAULT_CONFIG
+  return cfg
+}
+
+export const setConfig: GpSetConfig = function (config: GpConfig): void {
+  const ctx = UTSAndroid.getAppContext()
+  if (ctx == null) return
+  NativeGesture.setConfigJson(ctx!, JSON.stringify(config))
+}

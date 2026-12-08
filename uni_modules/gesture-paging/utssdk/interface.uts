@@ -1,0 +1,58 @@
+// 隔空翻页插件 - 统一类型与函数签名
+// 该文件被 index.uts 引用，声明前端可调用的能力
+
+export type GpActionMode = 'swipe' | 'tap'
+
+/** 手势模式：wave 挥手 / pose 姿势（握拳=下一页，手掌=上一页） */
+export type GpMode = 'wave' | 'pose'
+
+/**
+ * 插件配置（对应 UI 上的可调参数）
+ */
+export type GpConfig = {
+  /** 目标应用包名，默认微信读书 */
+  targetPackage : string
+  /** 仅在目标应用前台时注入 */
+  onlyTarget : boolean
+  /** 注入方式：swipe 滑动 / tap 点击 */
+  actionMode : GpActionMode
+  /** 手势模式：wave 挥手 / pose 姿势（握拳=下一页，手掌=上一页） */
+  mode : GpMode
+  /** 是否启用左右（横向）挥手 */
+  horizontalEnabled : boolean
+  /** 是否启用上下（纵向）挥手 */
+  verticalEnabled : boolean
+  /** 前置摄像头镜像导致方向相反时打开 */
+  invertHorizontal : boolean
+  /** 归一化位移阈值，越小越灵敏 */
+  sensitivity : number
+  /** 防抖冷却，两次触发最小间隔（毫秒） */
+  cooldownMs : number
+  /** 期望识别帧率 */
+  detectFps : number
+}
+
+/** 设置事件与错误监听 */
+export type GpSetListeners =
+  (onEvent : (msg : string) => void, onError : (msg : string) => void) => void
+
+/** 启动识别服务 */
+export type GpStart = () => boolean
+/** 停止识别服务 */
+export type GpStop = () => void
+/** 服务是否运行中 */
+export type GpIsRunning = () => boolean
+/** 无障碍服务是否已开启 */
+export type GpIsAccessibilityEnabled = () => boolean
+/** 跳转系统无障碍设置 */
+export type GpOpenAccessibilitySettings = () => void
+/** 悬浮窗权限是否已授予 */
+export type GpIsOverlayEnabled = () => boolean
+/** 跳转悬浮窗权限设置 */
+export type GpOpenOverlaySettings = () => void
+/** 申请相机 / 通知权限 */
+export type GpRequestCameraPermission = (cb : (granted : boolean) => void) => void
+/** 读取配置 */
+export type GpGetConfig = () => GpConfig
+/** 保存配置 */
+export type GpSetConfig = (config : GpConfig) => void

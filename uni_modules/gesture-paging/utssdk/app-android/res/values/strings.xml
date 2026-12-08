@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gp_accessibility_desc">隔空翻页辅助服务：根据前置摄像头识别到的手势，在屏幕上执行上/下翻页（仅本机自用）。</string>
+</resources>
